@@ -8,18 +8,22 @@ def merge_sort(arr):
     if len(arr) <= 1:
         return arr
     
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
-    # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
-    
-    # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
+    # 将数组分成两半后分别递归排序
+    left_part, right_part = split_in_half(arr)
+    left = merge_sort(left_part)
+    right = merge_sort(right_part)
     
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
+
+def split_in_half(arr):
+    """
+    将数组均分为左右两部分。
+    当长度为奇数时，右半部分比左半部分多一个元素。
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
 
 def merge(left, right):
     """
@@ -66,3 +70,10 @@ if __name__ == "__main__":
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
+
+    # “分”逻辑（拆分）示例
+    sample = [1, 2, 3, 4, 5]
+    left_half, right_half = split_in_half(sample)
+    print("拆分示例:")
+    print(f"原数组: {sample}")
+    print(f"左半: {left_half}, 右半: {right_half}")
