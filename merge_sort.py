@@ -9,17 +9,24 @@ def merge_sort(arr):
         return arr
     
     # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
+    left_half, right_half = split_in_half(arr)
     
     # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
+    left = merge_sort(left_half)
     
     # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
+    right = merge_sort(right_half)
     
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
+
+def split_in_half(arr):
+    """
+    将数组按中点分成左右两部分，作为“分治”中的“分”步骤。
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
 
 def merge(left, right):
     """
@@ -46,6 +53,19 @@ def merge(left, right):
 
 # 测试代码
 if __name__ == "__main__":
+    # “分”逻辑测试：验证切分后拼接结果与原数组一致
+    split_test_arrays = [
+        [],
+        [1],
+        [1, 2],
+        [1, 2, 3],
+        [9, 8, 7, 6, 5, 4],
+    ]
+    for arr in split_test_arrays:
+        left, right = split_in_half(arr)
+        assert left + right == arr
+        assert abs(len(left) - len(right)) <= 1
+
     # 测试用例
     test_arrays = [
         [64, 34, 25, 12, 22, 11, 90],
@@ -63,6 +83,7 @@ if __name__ == "__main__":
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
+        assert sorted_arr == sorted(original)
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
