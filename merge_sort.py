@@ -1,3 +1,12 @@
+def partition(arr):
+    """
+    将数组按中点分为左右两部分。
+    左侧长度等于 floor(n/2)，右侧为剩余元素。
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
+
+
 def merge_sort(arr):
     """
     归并排序算法
@@ -8,18 +17,17 @@ def merge_sort(arr):
     if len(arr) <= 1:
         return arr
     
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
+    # 将数组分区为左右两半
+    left_part, right_part = partition(arr)
+
     # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
-    
+    left = merge_sort(left_part)
+
     # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
+    right = merge_sort(right_part)
     
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
 
 def merge(left, right):
     """
@@ -46,6 +54,23 @@ def merge(left, right):
 
 # 测试代码
 if __name__ == "__main__":
+    # 分区逻辑测试
+    partition_cases = [
+        [1, 2, 3, 4],
+        [1, 2, 3],
+        [1],
+        [],
+    ]
+
+    print("分区逻辑测试:")
+    print("-" * 40)
+    for arr in partition_cases:
+        left, right = partition(arr)
+        print(f"原始数组: {arr}")
+        print(f"左半部分: {left}")
+        print(f"右半部分: {right}")
+        print("-" * 40)
+
     # 测试用例
     test_arrays = [
         [64, 34, 25, 12, 22, 11, 90],
