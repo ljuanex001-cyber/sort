@@ -1,3 +1,11 @@
+def partition_data(arr):
+    """
+    将数组按中点拆分为左右两部分。
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
+
+
 def merge_sort(arr):
     """
     归并排序算法
@@ -8,18 +16,13 @@ def merge_sort(arr):
     if len(arr) <= 1:
         return arr
     
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
-    # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
-    
-    # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
+    # 按中点分区后递归排序
+    left_part, right_part = partition_data(arr)
+    left = merge_sort(left_part)
+    right = merge_sort(right_part)
     
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
 
 def merge(left, right):
     """
@@ -66,3 +69,9 @@ if __name__ == "__main__":
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
+
+    print("分区函数测试:")
+    sample = [1, 2, 3, 4, 5]
+    left, right = partition_data(sample)
+    print(f"输入: {sample}")
+    print(f"左分区: {left}, 右分区: {right}")
