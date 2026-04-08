@@ -8,18 +8,21 @@ def merge_sort(arr):
     if len(arr) <= 1:
         return arr
     
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
-    # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
-    
-    # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
+    # 分割数组并递归排序左右两半
+    left_half, right_half = split_array(arr)
+    left = merge_sort(left_half)
+    right = merge_sort(right_half)
     
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
+
+def split_array(arr):
+    """
+    将数组按中点分割为左右两半
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
 
 def merge(left, right):
     """
