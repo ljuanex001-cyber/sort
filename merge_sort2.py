@@ -1,3 +1,11 @@
+def partition_data(arr):
+    """
+    将数组分成左右两部分，供归并排序递归处理。
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
+
+
 def merge_sort(arr):
     """
     归并排序算法
@@ -8,18 +16,16 @@ def merge_sort(arr):
     if len(arr) <= 1:
         return arr
     
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
     # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
+    left_half, right_half = partition_data(arr)
+    left = merge_sort(left_half)
     
     # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
+    right = merge_sort(right_half)
     
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
 
 def merge(left, right):
     """
@@ -47,6 +53,12 @@ def merge(left, right):
 # 测试代码
 if __name__ == "__main__":
     # 测试用例
+    partition_cases = [
+        ([], [], []),
+        ([1], [], [1]),
+        ([1, 2], [1], [2]),
+        ([1, 2, 3], [1], [2, 3]),
+    ]
     test_arrays = [
         [64, 34, 25, 12, 22, 11, 90],
         [3, -1, 0, 5, -2],
@@ -60,9 +72,17 @@ if __name__ == "__main__":
     print("归并排序测试:")
     print("-" * 40)
     
+    for arr, expected_left, expected_right in partition_cases:
+        left, right = partition_data(arr)
+        if left != expected_left or right != expected_right:
+            raise AssertionError(f"分区失败: {arr} -> ({left}, {right})")
+    
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
+        expected = sorted(original)
+        if sorted_arr != expected:
+            raise AssertionError(f"排序失败: {original} -> {sorted_arr}, 预期: {expected}")
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
