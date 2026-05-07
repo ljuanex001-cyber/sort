@@ -1,3 +1,11 @@
+def split_array(arr):
+    """
+    将数组按中点拆分成左右两部分
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
+
+
 def merge_sort(arr):
     """
     归并排序算法
@@ -8,18 +16,18 @@ def merge_sort(arr):
     if len(arr) <= 1:
         return arr
     
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
+    # 将数组分成两半后递归排序
+    left_half, right_half = split_array(arr)
+
     # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
+    left = merge_sort(left_half)
     
     # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
+    right = merge_sort(right_half)
     
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
 
 def merge(left, right):
     """
@@ -46,6 +54,16 @@ def merge(left, right):
 
 # 测试代码
 if __name__ == "__main__":
+    split_cases = [
+        ([], ([], [])),
+        ([1], ([], [1])),
+        ([1, 2], ([1], [2])),
+        ([1, 2, 3], ([1], [2, 3])),
+    ]
+
+    for arr, expected in split_cases:
+        assert split_array(arr) == expected, f"拆分失败: {arr}"
+
     # 测试用例
     test_arrays = [
         [64, 34, 25, 12, 22, 11, 90],
@@ -63,6 +81,8 @@ if __name__ == "__main__":
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
+        assert sorted_arr == sorted(original), f"排序失败: {original}"
+        assert arr == original, f"输入数组被修改: {original}"
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
