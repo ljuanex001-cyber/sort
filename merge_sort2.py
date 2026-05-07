@@ -7,19 +7,23 @@ def merge_sort(arr):
     # 如果数组长度小于等于1，直接返回（已经是排序好的）
     if len(arr) <= 1:
         return arr
-    
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
-    # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
-    
-    # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
-    
+
+    # 将数据分成左右两部分后递归排序
+    left_part, right_part = partition_data(arr)
+    left = merge_sort(left_part)
+    right = merge_sort(right_part)
+
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
+
+def partition_data(arr):
+    """
+    将数组按中点分成左右两部分，保持原始顺序。
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
+
 
 def merge(left, right):
     """
@@ -56,6 +60,17 @@ if __name__ == "__main__":
         [1, 2, 3, 4, 5],  # 已排序
         [5, 4, 3, 2, 1],  # 逆序
     ]
+
+    partition_cases = [
+        ([], ([], [])),
+        ([1], ([], [1])),
+        ([1, 2], ([1], [2])),
+        ([1, 2, 3], ([1], [2, 3])),
+    ]
+
+    for arr, expected in partition_cases:
+        partitioned = partition_data(arr)
+        assert partitioned == expected, f"分区失败: {arr} -> {partitioned}"
     
     print("归并排序测试:")
     print("-" * 40)
@@ -63,6 +78,9 @@ if __name__ == "__main__":
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
+        assert sorted_arr == sorted(original), f"排序失败: {original} -> {sorted_arr}"
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
+
+    print("所有测试通过")
