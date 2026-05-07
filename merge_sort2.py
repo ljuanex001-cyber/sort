@@ -1,25 +1,31 @@
+def split_array(arr):
+    """
+    将数组按中点划分为左右两部分。
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
+
+
 def merge_sort(arr):
     """
-    归并排序算法
+    归并排序算法（分治：先分，再递归排序，最后合并）
     时间复杂度: O(n log n)
     空间复杂度: O(n)
     """
     # 如果数组长度小于等于1，直接返回（已经是排序好的）
     if len(arr) <= 1:
         return arr
-    
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
-    # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
-    
-    # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
-    
+
+    # 分：先将数组划分为两半
+    left_part, right_part = split_array(arr)
+
+    # 治：递归对左右两部分进行排序
+    left = merge_sort(left_part)
+    right = merge_sort(right_part)
+
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
 
 def merge(left, right):
     """
@@ -46,6 +52,17 @@ def merge(left, right):
 
 # 测试代码
 if __name__ == "__main__":
+    # 验证“分”逻辑
+    split_cases = [
+        ([], ([], [])),
+        ([1], ([], [1])),
+        ([1, 2], ([1], [2])),
+        ([1, 2, 3], ([1], [2, 3])),
+        ([1, 2, 3, 4], ([1, 2], [3, 4])),
+    ]
+    for arr, expected in split_cases:
+        assert split_array(arr) == expected, f"split_array 结果不符合预期: {arr}"
+
     # 测试用例
     test_arrays = [
         [64, 34, 25, 12, 22, 11, 90],
@@ -63,6 +80,7 @@ if __name__ == "__main__":
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
+        assert sorted_arr == sorted(original), f"merge_sort 结果不符合预期: {original}"
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
