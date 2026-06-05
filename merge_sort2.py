@@ -1,3 +1,11 @@
+def split_array(arr):
+    """
+    将数组从中点分成左右两部分
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
+
+
 def merge_sort(arr):
     """
     归并排序算法
@@ -8,18 +16,17 @@ def merge_sort(arr):
     if len(arr) <= 1:
         return arr
     
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
+    left_half, right_half = split_array(arr)
+
     # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
-    
+    left = merge_sort(left_half)
+
     # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
-    
+    right = merge_sort(right_half)
+
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
 
 def merge(left, right):
     """
@@ -46,6 +53,9 @@ def merge(left, right):
 
 # 测试代码
 if __name__ == "__main__":
+    assert split_array([1, 2, 3, 4, 5]) == ([1, 2], [3, 4, 5])
+    assert split_array([]) == ([], [])
+
     # 测试用例
     test_arrays = [
         [64, 34, 25, 12, 22, 11, 90],
@@ -63,6 +73,7 @@ if __name__ == "__main__":
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
+        assert sorted_arr == sorted(original)
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
