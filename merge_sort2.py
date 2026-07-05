@@ -49,8 +49,12 @@ def merge(left, right):
 
 # 测试代码
 if __name__ == "__main__":
+    assert split_array([]) == ([], [])
+    assert split_array([1]) == ([], [1])
     assert split_array([1, 2, 3, 4]) == ([1, 2], [3, 4])
     assert split_array([1, 2, 3]) == ([1], [2, 3])
+    assert merge([], [1, 2]) == [1, 2]
+    assert merge([1, 3, 5], [2, 4, 6]) == [1, 2, 3, 4, 5, 6]
 
     # 测试用例
     test_arrays = [
@@ -69,7 +73,9 @@ if __name__ == "__main__":
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
-        assert sorted_arr == sorted(original)
+        expected = sorted(original)
+        assert sorted_arr == expected, f"expected {expected}, got {sorted_arr}"
+        assert arr == original, f"merge_sort mutated input: expected {original}, got {arr}"
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
