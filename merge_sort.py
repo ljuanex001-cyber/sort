@@ -65,6 +65,17 @@ if __name__ == "__main__":
     
     print("归并排序测试:")
     print("-" * 40)
+
+    split_tests = [
+        ([], ([], [])),
+        ([1], ([], [1])),
+        ([1, 2], ([1], [2])),
+        ([1, 2, 3], ([1], [2, 3])),
+    ]
+
+    for arr, expected in split_tests:
+        result = split_array(arr)
+        assert result == expected, f"分割失败: {arr} -> {result}, 期望 {expected}"
     
     for arr in test_arrays:
         original = arr.copy()
