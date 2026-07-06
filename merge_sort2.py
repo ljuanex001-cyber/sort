@@ -70,10 +70,13 @@ if __name__ == "__main__":
 
     assert split_array([1, 2, 3, 4]) == ([1, 2], [3, 4])
     assert split_array([1, 2, 3]) == ([1], [2, 3])
+    assert split_array([1]) == ([], [1])
+    assert split_array([]) == ([], [])
 
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
+        assert sorted_arr == sorted(original)
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
