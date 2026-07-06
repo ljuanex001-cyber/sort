@@ -52,6 +52,7 @@ if __name__ == "__main__":
     # 拆分逻辑测试
     assert split_array([]) == ([], [])
     assert split_array([1]) == ([], [1])
+    assert split_array([1, 2, 3, 4]) == ([1, 2], [3, 4])
     assert split_array([1, 2, 3, 4, 5]) == ([1, 2], [3, 4, 5])
 
     # 测试用例
@@ -71,6 +72,7 @@ if __name__ == "__main__":
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
+        assert sorted_arr == sorted(original)
         print(f"原始数组: {original}")
         print(f"排序结果: {sorted_arr}")
         print("-" * 40)
