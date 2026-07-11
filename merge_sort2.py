@@ -7,19 +7,27 @@ def merge_sort(arr):
     # 如果数组长度小于等于1，直接返回（已经是排序好的）
     if len(arr) <= 1:
         return arr
-    
-    # 找到中间位置，将数组分成两半
-    mid = len(arr) // 2
-    
+
+    # 将数组分成左右两部分，分别递归排序
+    left_part, right_part = split_array(arr)
+
     # 递归对左半部分进行排序
-    left = merge_sort(arr[:mid])
-    
+    left = merge_sort(left_part)
+
     # 递归对右半部分进行排序
-    right = merge_sort(arr[mid:])
-    
+    right = merge_sort(right_part)
+
     # 合并两个有序数组
     return merge(left, right)
-pwd = '111'
+
+
+def split_array(arr):
+    """
+    将数组从中间分成左右两部分
+    """
+    mid = len(arr) // 2
+    return arr[:mid], arr[mid:]
+
 
 def merge(left, right):
     """
@@ -56,10 +64,14 @@ if __name__ == "__main__":
         [1, 2, 3, 4, 5],  # 已排序
         [5, 4, 3, 2, 1],  # 逆序
     ]
-    
+
+    assert split_array([1, 2, 3, 4]) == ([1, 2], [3, 4])
+    assert split_array([1, 2, 3]) == ([1], [2, 3])
+    assert split_array([]) == ([], [])
+
     print("归并排序测试:")
     print("-" * 40)
-    
+
     for arr in test_arrays:
         original = arr.copy()
         sorted_arr = merge_sort(arr)
